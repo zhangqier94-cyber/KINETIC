@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import TimePicker from "../components/TimePicker"
+import { AssetShareModal } from "../components/ShareCard"
+import { cropImageSource, readFileAsDataUrl } from "../utils/imageCrop"
 import {
   CDN,
   type CatalogColor,
@@ -161,6 +163,7 @@ function ShoeRack({
   addedColorKeys,
   onBack,
   onAdd,
+  onAddCustom,
   onRetry,
 }: {
   time: string
@@ -170,6 +173,7 @@ function ShoeRack({
   addedColorKeys: Set<string>
   onBack: () => void
   onAdd: (shoe: CatalogShoe, color: CatalogColor) => void
+  onAddCustom: (shoe: Pick<RunningShoe, "name" | "image" | "color">) => void
   onRetry: () => void
 }) {
   const [filter, setFilter] = useState("Hot")
@@ -216,17 +220,10 @@ function ShoeRack({
     return (
       <ShoeRecognition
         time={time}
-        catalog={catalog}
         onBack={() => setRecognitionOpen(false)}
-        onConfirm={(shoe) => {
+        onSave={(shoe) => {
           setRecognitionOpen(false)
-          const colors = shoe.colors
-          if (colors.length === 1) {
-            onAdd(shoe, colors[0])
-          } else {
-            setManualRequiresColor(true)
-            setManualShoe(shoe)
-          }
+          onAddCustom(shoe)
         }}
       />
     )
@@ -409,14 +406,12 @@ function ShoeRack({
 
 function ShoeRecognition({
   time,
-  catalog,
   onBack,
-  onConfirm,
+  onSave,
 }: {
   time: string
-  catalog: CatalogShoe[]
   onBack: () => void
-  onConfirm: (shoe: CatalogShoe) => void
+  onSave: (shoe: Pick<RunningShoe, "name" | "image" | "color">) => void
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -424,7 +419,8 @@ function ShoeRecognition({
   const [photo, setPhoto] = useState<string | null>(null)
   const [cameraError, setCameraError] = useState("")
   const [cameraLoading, setCameraLoading] = useState(true)
-  const candidates = catalog.slice(0, 2)
+  const [name, setName] = useState("")
+  const [color, setColor] = useState("")
 
   const stopCamera = () => {
     streamRef.current?.getTracks().forEach((track) => track.stop())
@@ -474,18 +470,20 @@ function ShoeRecognition({
     canvas.width = video.videoWidth
     canvas.height = video.videoHeight
     canvas.getContext("2d")?.drawImage(video, 0, 0)
-    setPhoto(canvas.toDataURL("image/jpeg", 0.88))
-    stopCamera()
+    const source = canvas.toDataURL("image/jpeg", 0.92)
+    void cropImageSource(source, 2.2)
+      .then(setPhoto)
+      .catch(() => setCameraError("Unable to crop this photo. Please retry."))
+      .finally(stopCamera)
   }
 
   const usePhoto = (file?: File) => {
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      setPhoto(typeof reader.result === "string" ? reader.result : null)
-      stopCamera()
-    }
-    reader.readAsDataURL(file)
+    void readFileAsDataUrl(file)
+      .then((source) => cropImageSource(source, 2.2))
+      .then(setPhoto)
+      .catch(() => setCameraError("Unable to crop this photo. Choose another."))
+      .finally(stopCamera)
   }
 
   if (photo) {
@@ -502,39 +500,47 @@ function ShoeRecognition({
           >
             <img src={imgBack} alt="" width="21" height="21" loading="lazy" />
           </button>
-          <h1>Identify</h1>
+          <h1>Add Shoe</h1>
         </header>
-        <section className="shoe-identify-results">
-          <p>Similar running shoes identified, please make a selection.</p>
-          <div>
-            {candidates.map((shoe) => (
-              <article key={shoe.id}>
-                <img
-                  src={`${CDN}${shoe.image}`}
-                  alt={`${shoe.brand} ${shoe.name}`}
-                  loading="lazy"
-                />
-                <h2>
-                  {shoe.brand}
-                  <br />
-                  {shoe.name}
-                </h2>
-                <button
-                  aria-label={`Confirm ${shoe.brand} ${shoe.name}`}
-                  onClick={() => onConfirm(shoe)}
-                >
-                  <img
-                    src={imgRackAdd}
-                    alt=""
-                    width="24"
-                    height="24"
-                    loading="lazy"
-                  />
-                </button>
-              </article>
-            ))}
+        <form
+          className="shoe-identify-confirm"
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (name.trim() && color.trim()) {
+              onSave({
+                name: name.trim(),
+                color: color.trim(),
+                image: photo,
+              })
+            }
+          }}
+        >
+          <p>Review the cropped photo and enter the required shoe details.</p>
+          <div className="shoe-identify-crop">
+            <img src={photo} alt="Cropped running shoe" />
           </div>
-        </section>
+          <label>
+            <span>* Shoe Name</span>
+            <input
+              required
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Brand and model"
+            />
+          </label>
+          <label>
+            <span>* Color</span>
+            <input
+              required
+              value={color}
+              onChange={(event) => setColor(event.target.value)}
+              placeholder="Colorway"
+            />
+          </label>
+          <button type="submit" disabled={!name.trim() || !color.trim()}>
+            ADD RUNNING SHOE
+          </button>
+        </form>
       </main>
     )
   }
@@ -546,7 +552,7 @@ function ShoeRecognition({
         <button onClick={onBack} aria-label="Back to shoe rack">
           <img src={imgBack} alt="" width="21" height="21" loading="lazy" />
         </button>
-        <h1>Identify Shoe</h1>
+        <h1>Add Shoe Photo</h1>
       </header>
       <section className="shoe-camera-view" aria-label="Camera preview">
         <video ref={videoRef} autoPlay muted playsInline />
@@ -958,6 +964,21 @@ export default function RunningShoes({ onBack }: { onBack: () => void }) {
         addedColorKeys={addedColorKeys}
         onBack={() => setRackOpen(false)}
         onRetry={retryCatalog}
+        onAddCustom={(shoe) => {
+          setShoes((items) => [
+            {
+              id: `custom-shoe-${Date.now()}`,
+              ...shoe,
+              status: "in-use",
+              addedAt: new Date().toISOString(),
+              runs: [],
+            },
+            ...items,
+          ])
+          setRackOpen(false)
+          setStatus("in-use")
+          setToastVisible(true)
+        }}
         onAdd={(catalogShoe, color) => {
           const name = `${catalogShoe.brand} ${catalogShoe.name}`
           const colorKey = `${catalogShoe.id}:${color.image}`
@@ -1400,19 +1421,32 @@ function RunningShoeDetail({
   const [deleteRunId, setDeleteRunId] = useState<string | null>(null)
   const [recordStep, setRecordStep] = useState<1 | 2 | null>(null)
   const [colorEditOpen, setColorEditOpen] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   const [runType, setRunType] = useState<RunType>("Outdoor running")
   const [distance, setDistance] = useState("")
   const distanceValue = Number(distance)
 
   useEffect(() => {
     document.body.style.overflow =
-      menuOpen || confirmAction || deleteRunId || recordStep || colorEditOpen
+      menuOpen ||
+      confirmAction ||
+      deleteRunId ||
+      recordStep ||
+      colorEditOpen ||
+      shareOpen
         ? "hidden"
         : ""
     return () => {
       document.body.style.overflow = ""
     }
-  }, [menuOpen, confirmAction, deleteRunId, recordStep, colorEditOpen])
+  }, [
+    menuOpen,
+    confirmAction,
+    deleteRunId,
+    recordStep,
+    colorEditOpen,
+    shareOpen,
+  ])
 
   const catalogShoe = catalog.find(
     (item) =>
@@ -1427,17 +1461,9 @@ function RunningShoeDetail({
     setRecordStep(1)
   }
 
-  const shareShoe = async () => {
+  const shareShoe = () => {
     setMenuOpen(false)
-    const shareData = {
-      title: shoe.name,
-      text: `${shoe.name} · ${shoeDistance(shoe).toFixed(2)} KM · ${shoe.runs.length} runs`,
-    }
-    if (navigator.share) {
-      await navigator.share(shareData).catch(() => undefined)
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(shareData.text).catch(() => undefined)
-    }
+    setShareOpen(true)
   }
 
   const saveRun = (durationSeconds: number) => {
@@ -1635,6 +1661,19 @@ function RunningShoeDetail({
             </button>
           </div>
         </div>
+      )}
+
+      {shareOpen && (
+        <AssetShareModal
+          data={{
+            kind: "shoe",
+            name: shoe.name,
+            image: shoe.image,
+            distanceKm: shoeDistance(shoe),
+            times: shoe.runs.length,
+          }}
+          onClose={() => setShareOpen(false)}
+        />
       )}
 
       {confirmAction && (

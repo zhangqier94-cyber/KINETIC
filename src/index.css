@@ -16,6 +16,34 @@
 }
 
 @font-face {
+  font-family: 'Inter:Bold Italic';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: italic;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Inter:Italic';
+  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Figma Hand:Regular';
+  src: url('https://static.figma.com/font/FigmaHand-Regular_2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Lexend:Black';
+  src: url('https://static.figma.com/font/Lexend_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+}
+
+@font-face {
   font-family: 'Inter:Semi Bold Italic';
   src: url('https://static.figma.com/font/Inter_1') format('woff2');
   font-style: italic;
@@ -67,6 +95,1363 @@
 html, body, #root {
   height: 100%;
   background: #131313;
+}
+
+.honor-page {
+  width: 100%;
+  min-height: 100dvh;
+  color: #fff;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(151, 194, 0, .14), transparent 34%),
+    #131313;
+  font-family: 'Lexend:Regular', 'Lexend', sans-serif;
+  overflow-x: clip;
+}
+
+.honor-screen-wall {
+  background-image:
+    linear-gradient(rgba(19, 19, 19, .72), rgba(19, 19, 19, .72)),
+    url('/assets/3b14d.png');
+  background-position: center top;
+  background-size: cover;
+}
+
+.honor-status-bar {
+  position: sticky;
+  top: 0;
+  z-index: 21;
+  display: flex;
+  height: 62px;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px 0;
+  background: #131313;
+}
+
+.honor-screen-wall .honor-status-bar,
+.honor-screen-identify .honor-status-bar {
+  background: transparent;
+}
+
+.honor-screen-wall.is-scrolled .honor-status-bar,
+.honor-screen-wall.is-scrolled .honor-header {
+  background-color: #171914;
+  background-image:
+    linear-gradient(rgba(19, 19, 19, .72), rgba(19, 19, 19, .72)),
+    url('/assets/3b14d.png');
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  backdrop-filter: blur(10px);
+}
+
+.honor-screen-detail.is-scrolled .honor-status-bar,
+.honor-screen-detail.is-scrolled .honor-header {
+  background: linear-gradient(
+    100deg,
+    rgba(40, 44, 23, .96),
+    rgba(29, 29, 29, .96)
+  );
+  backdrop-filter: blur(10px);
+}
+
+.honor-status-side {
+  display: flex;
+  flex: 1;
+  height: 13px;
+  align-items: center;
+  justify-content: center;
+}
+
+.honor-status-side span {
+  color: #fff;
+  font-family: 'SF Pro:Semibold', system-ui, sans-serif;
+  font-size: 17px;
+  font-variation-settings: 'wdth' 100;
+  font-weight: 590;
+  line-height: 22px;
+}
+
+.honor-status-side img {
+  width: 85px;
+  height: 13px;
+}
+
+.honor-dynamic-island {
+  flex: 0 0 125px;
+  width: 125px;
+  height: 37px;
+  background: #000;
+  border-radius: 100px;
+}
+
+.honor-header {
+  position: sticky;
+  top: 62px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 24px 0 16px;
+  background: rgba(19, 19, 19, .96);
+}
+
+.honor-screen-wall .honor-header,
+.honor-screen-identify .honor-header {
+  background: transparent;
+}
+
+.honor-screen-form .honor-status-bar,
+.honor-screen-form .honor-header {
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+.honor-screen-form .honor-status-bar {
+  top: 0;
+}
+
+.honor-screen-form .honor-header {
+  top: 62px;
+}
+
+.honor-screen-form .honor-form {
+  padding-top: 158px;
+}
+
+.honor-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.honor-title-row h1 {
+  max-width: min(68vw, 480px);
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'Inter:Black Italic', 'Inter', sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 32px;
+  letter-spacing: 1px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.honor-icon-button,
+.honor-add-action {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  color: #c4c9ac;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  place-items: center;
+}
+
+.honor-icon-button img {
+  width: 21px;
+  height: 21px;
+}
+
+.honor-action-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.honor-button-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.honor-gradient-button {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  color: #161e00;
+  cursor: pointer;
+  background: linear-gradient(165deg, #c3f400 0%, #fff 100%);
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(195, 244, 0, .15);
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.honor-gradient-button:disabled {
+  cursor: not-allowed;
+  opacity: .38;
+}
+
+.honor-wall {
+  min-height: calc(100dvh - 134px);
+  padding: 24px;
+}
+
+.honor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-top: clamp(32px, 8vh, 72px);
+  text-align: center;
+}
+
+.honor-empty-art {
+  display: grid;
+  width: 220px;
+  height: 220px;
+  overflow: hidden;
+  place-items: center;
+}
+
+.honor-empty-art > div {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  overflow: hidden;
+}
+
+.honor-empty-art img {
+  position: absolute;
+  top: -8.67%;
+  left: -54%;
+  width: 207.83%;
+  height: 210.17%;
+  max-width: none;
+}
+
+.honor-empty h2 {
+  margin: 0 0 8px;
+  color: #cf0;
+  font-family: 'Lexend:SemiBold', 'Lexend', sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+
+.honor-empty p {
+  margin: 0;
+  color: #e5e2e1;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1px;
+}
+
+.honor-grid {
+  display: grid;
+  width: 100%;
+  max-width: 354px;
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.honor-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 223px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  color: #e5e2e1;
+  text-align: left;
+  cursor: pointer;
+  background: linear-gradient(160deg, #2c2c2c, #252525);
+  border: 0;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .25);
+}
+
+.honor-pin {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  z-index: 3;
+  width: 23px;
+  height: 18px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.honor-pin img {
+  position: absolute;
+  max-width: none;
+}
+
+.honor-pin img:nth-child(1) {
+  top: 8px;
+  left: 0;
+  width: 23px;
+  height: 10.5px;
+}
+
+.honor-pin img:nth-child(2) {
+  top: 0;
+  left: 9px;
+  width: 5px;
+  height: 13px;
+}
+
+.honor-pin img:nth-child(3) {
+  top: 0;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+}
+
+.honor-card-meta {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(237, 237, 237, .17);
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 1px;
+}
+
+.honor-card-meta em {
+  color: #c4c9ac;
+  font-family: 'Lexend:Regular', 'Lexend', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.honor-card > strong {
+  display: flex;
+  height: 36px;
+  margin-top: 3px;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.honor-card > strong small {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.honor-date-stamp {
+  position: absolute;
+  top: 38px;
+  right: 9px;
+  width: 51px;
+  height: 30px;
+  pointer-events: none;
+  transform: rotate(-6deg);
+}
+
+.honor-date-stamp img {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 24px;
+  object-fit: cover;
+  opacity: .16;
+  transform: rotate(178deg);
+}
+
+.honor-date-stamp i {
+  position: absolute;
+  inset: 5px 0 0;
+  color: rgba(237, 237, 237, .17);
+  font-family: 'Figma Hand:Regular', cursive;
+  font-size: 8px;
+  font-style: normal;
+  line-height: 16px;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.honor-card-image {
+  position: relative;
+  display: grid;
+  flex: 1;
+  margin-top: 2px;
+  overflow: hidden;
+  background: #474747;
+  border-radius: 6px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, .55);
+  place-items: center;
+}
+
+.honor-card-image .honor-medal-art {
+  position: relative;
+  z-index: 1;
+  width: 103px;
+  height: 103px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .35));
+}
+
+.honor-card-image .honor-medal-art.is-custom {
+  width: 118px;
+  height: 118px;
+}
+
+.honor-card-image .honor-medal-art.is-wide-crop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 162px;
+  max-width: none;
+  height: 108px;
+  object-fit: fill;
+  transform: translate(-50%, -50%);
+}
+
+.honor-card-image .honor-medal-art.is-square-fill {
+  object-fit: fill;
+  transform: rotate(-6.04deg);
+}
+
+.honor-card-image img.honor-card-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: .2;
+  filter: none;
+  pointer-events: none;
+}
+
+.honor-time-sticker {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  z-index: 4;
+  display: block;
+  width: 62px;
+  height: 24px;
+}
+
+.honor-time-sticker.is-pb {
+  width: 82px;
+  height: 27px;
+}
+
+.honor-time-sticker > img:first-child {
+  position: absolute;
+  inset: 0;
+}
+
+.honor-time-sticker > b {
+  position: absolute;
+  top: 1px;
+  left: 12px;
+  display: flex;
+  width: 44px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #0e0e0e;
+  font-family: 'Figma Hand:Regular', cursive;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: -1px;
+  text-align: center;
+  white-space: nowrap;
+  transform: rotate(-7.75deg);
+}
+
+.honor-time-sticker.is-pb > b {
+  top: 1px;
+  left: 12px;
+  width: 64px;
+  height: 24px;
+}
+
+.honor-time-sticker > img:last-child {
+  position: absolute;
+  top: 14.18px;
+  left: -10.33px;
+}
+
+.asset-share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  color: #fff;
+  font-family: 'Lexend:Regular', 'Lexend', sans-serif;
+}
+
+.asset-share-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, .23);
+  backdrop-filter: blur(3px);
+}
+
+.asset-share-sheet {
+  position: relative;
+  width: 100%;
+  height: min(750px, 92dvh);
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  background: #1c1b1b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+}
+
+.asset-share-sheet-header {
+  position: relative;
+  display: flex;
+  height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px 0;
+}
+
+.asset-share-sheet-header button {
+  border: 0;
+  color: rgba(255, 255, 255, .5);
+  background: transparent;
+  font-family: 'Lexend:Medium', 'Lexend', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: .6px;
+}
+
+.asset-share-sheet-header button.save {
+  color: #cf0;
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-weight: 700;
+}
+
+.asset-share-sheet-header button:disabled {
+  opacity: .55;
+}
+
+.asset-share-sheet-header h1 {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  margin: 0;
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -.4px;
+  transform: translateX(-50%);
+}
+
+.asset-share-content {
+  height: calc(100% - 68px);
+  overflow-y: auto;
+  padding: 16px 24px 28px;
+}
+
+.asset-share-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 354px;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0d0d0d;
+}
+
+.asset-share-accent {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #cf0, #364015);
+}
+
+.asset-share-brand,
+.asset-share-footer {
+  display: flex;
+  width: calc(100% - 48px);
+}
+
+.asset-share-brand {
+  margin-top: 4px;
+  flex-direction: column;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(68, 73, 51, .15);
+}
+
+.asset-share-brand strong,
+.asset-share-footer strong {
+  color: #cf0;
+  font-family: 'Inter:Black Italic', 'Inter', sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 32px;
+  letter-spacing: 1px;
+}
+
+.asset-share-brand span,
+.asset-share-footer span,
+.asset-share-footer small {
+  color: rgba(237, 237, 237, .17);
+  font-family: 'Lexend:Regular', 'Lexend', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.asset-share-visual {
+  display: flex;
+  width: 100%;
+  height: 120px;
+  align-items: center;
+  justify-content: center;
+}
+
+.asset-share-visual > img {
+  width: min(54%, 190px);
+  height: 100%;
+  object-fit: contain;
+}
+
+.asset-share-card.is-medal .asset-share-visual {
+  height: 168px;
+}
+
+.asset-share-visual > img.asset-share-medal {
+  width: 168px;
+  height: 168px;
+}
+
+.asset-share-shoe-result {
+  width: 100%;
+  padding: 4px 24px;
+}
+
+.asset-share-shoe-result h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-family: 'Lexend:SemiBold', 'Lexend', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 1px;
+}
+
+.asset-share-shoe-result > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.asset-share-shoe-result strong {
+  color: #cf0;
+  font-family: 'Inter:Extra Bold Italic', 'Inter', sans-serif;
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 40px;
+  letter-spacing: .7px;
+}
+
+.asset-share-shoe-result b {
+  margin-left: 16px;
+  color: #cf0;
+  font-family: 'Inter:Semi Bold Italic', 'Inter', sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: .7px;
+}
+
+.asset-share-shoe-result span {
+  color: #c4c9ac;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: .7px;
+}
+
+.asset-share-medal-result {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.asset-share-medal-result > img {
+  width: 28px;
+  height: 44px;
+  object-fit: cover;
+}
+
+.asset-share-medal-result > img.left {
+  transform: scaleX(-1);
+}
+
+.asset-share-medal-result > div {
+  display: flex;
+  min-width: 174px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.asset-share-medal-result b {
+  padding: 1px 9px;
+  border: 1px solid #cf0;
+  border-radius: 22px;
+  color: #cf0;
+  font-family: 'Inter:Bold Italic', 'Inter', sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+}
+
+.asset-share-medal-result strong {
+  color: #cf0;
+  font-family: 'Inter:Extra Bold Italic', 'Inter', sans-serif;
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 40px;
+  letter-spacing: .7px;
+}
+
+.asset-share-medal-result span {
+  color: #c4c9ac;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: .7px;
+  text-transform: capitalize;
+}
+
+.asset-share-footer {
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-top: 1px solid rgba(68, 73, 51, .15);
+}
+
+.asset-share-footer > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-share-footer small {
+  text-transform: uppercase;
+}
+
+.asset-share-footer .asset-share-qr {
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(204, 255, 0, .1);
+}
+
+.asset-share-backgrounds {
+  width: 100%;
+  max-width: 354px;
+  margin: 32px auto 0;
+}
+
+.asset-share-backgrounds > span {
+  color: #c4c9ac;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 1px;
+}
+
+.asset-share-backgrounds > div {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0 4px;
+}
+
+.asset-share-backgrounds button {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  border: 1px solid rgba(237, 237, 237, .17);
+  border-radius: 2px;
+}
+
+.asset-share-backgrounds button.selected {
+  border-color: #cf0;
+}
+
+.asset-share-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  z-index: 82;
+  padding: 10px 18px;
+  border: 1px solid rgba(204, 255, 0, .2);
+  border-radius: 8px;
+  opacity: 0;
+  background: rgba(28, 27, 27, .96);
+  color: #c4c9ac;
+  font-size: 13px;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s, transform .2s;
+}
+
+.asset-share-toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 680px) {
+  .asset-share-sheet {
+    right: 0;
+    left: 0;
+    max-width: 560px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+.honor-camera-screen {
+  display: flex;
+  min-height: calc(100dvh - 134px);
+  flex-direction: column;
+  gap: 32px;
+  padding: 12px 24px 40px;
+}
+
+.honor-camera-view {
+  position: relative;
+  width: 100%;
+  max-height: min(52vh, 520px);
+  aspect-ratio: 354 / 396;
+  overflow: hidden;
+  background: #000;
+}
+
+.honor-camera-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.honor-camera-error {
+  position: absolute;
+  inset: 45% 24px auto;
+  margin: 0;
+  color: #c4c9ac;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.honor-guide-frame {
+  position: absolute;
+  inset: 12%;
+  border: 4px dashed rgba(255, 255, 255, .52);
+  border-radius: 24px;
+}
+
+.honor-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #baff00;
+  border-style: solid;
+}
+.honor-corner.top-left { top: 0; left: 0; border-width: 4px 0 0 4px; }
+.honor-corner.top-right { top: 0; right: 0; border-width: 4px 4px 0 0; }
+.honor-corner.bottom-left { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
+.honor-corner.bottom-right { right: 0; bottom: 0; border-width: 0 4px 4px 0; }
+
+.honor-camera-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.honor-camera-actions button {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid rgba(237, 237, 237, .32);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.honor-camera-actions button.capture {
+  width: 72px;
+  height: 72px;
+  color: #161e00;
+  background: linear-gradient(135deg, #c3f400, #fff);
+  border: 0;
+  box-shadow: 0 8px 20px rgba(195, 244, 0, .22);
+}
+
+.honor-camera-actions button > img {
+  width: 32px;
+  height: 32px;
+}
+
+.honor-camera-actions button.capture > img {
+  width: 40px;
+  height: 40px;
+}
+
+.honor-camera-tip {
+  margin: auto 0 0;
+  padding: 14px 12px;
+  color: rgba(196, 201, 172, .6);
+  border: 1px solid rgba(237, 237, 237, .17);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.honor-camera-tip span { color: #fff; }
+
+.honor-sides {
+  display: flex;
+  min-height: calc(100dvh - 134px);
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.honor-side-card {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 240px;
+  padding: 0;
+  color: #cf0;
+  cursor: pointer;
+  background: #000;
+  border: 1px solid rgba(68, 73, 51, .45);
+  border-radius: 4px;
+  place-items: center;
+}
+
+.honor-side-card > img {
+  width: 192px;
+  height: 192px;
+  object-fit: contain;
+}
+
+.honor-reset {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  color: #c4c9ac;
+  background: #2d2d2d;
+  border-radius: 0 4px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.honor-reset img {
+  width: 15px;
+  height: 15px;
+}
+
+.honor-add-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #cf0;
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.honor-add-side img {
+  width: 32px;
+  height: 32px;
+}
+
+.honor-sides .honor-gradient-button {
+  margin-top: auto;
+}
+
+.honor-form,
+.honor-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.honor-medal-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.honor-medal-pair img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #000;
+}
+
+.honor-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  color: #cf0;
+  font-family: 'Lexend:Regular', 'Lexend', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.honor-section-title i { flex: 1; height: 1px; background: rgba(68, 73, 51, .45); }
+
+.honor-section-icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.honor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #c4c9ac;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.honor-field span b { color: #ff573d; margin-right: 3px; }
+.honor-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: #fff;
+  background: #353535;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 2px 2px 0 0;
+  outline: 0;
+  font: 500 16px/24px 'Lexend:Medium', 'Lexend', sans-serif;
+}
+.honor-field input:focus { background: #1a1e00; border-color: #c3f400; }
+
+.honor-picker-field {
+  position: relative;
+}
+
+.honor-picker-field > button {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  background: #353535;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 2px 2px 0 0;
+  outline: 0;
+  font: 500 16px/24px 'Lexend:Medium', 'Lexend', sans-serif;
+}
+
+.honor-picker-field > button:focus {
+  background: #1a1e00;
+  border-color: #c3f400;
+}
+
+.honor-picker-field > button .placeholder {
+  color: rgba(229, 226, 225, .55);
+}
+
+.honor-native-date {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px !important;
+  height: 1px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.honor-distance-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.honor-distance-chips button {
+  padding: 8px;
+  color: #e5e2e1;
+  background: #0e0e0e;
+  border: 0;
+  font: 12px/16px 'Lexend:Regular', 'Lexend', sans-serif;
+}
+
+.honor-toggle-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  color: #c4c9ac;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.honor-toggle-row input { position: absolute; opacity: 0; }
+.honor-toggle-row i {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  background: rgba(237, 237, 237, .17);
+  border-radius: 16px;
+}
+.honor-toggle-row i::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  content: '';
+  background: #ccc;
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.honor-toggle-row input:checked + i { background: #8aa900; }
+.honor-toggle-row input:checked + i::after { transform: translateX(28px); }
+
+.honor-image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #c4c9ac;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.honor-image-upload > div {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #cf0;
+  background: #000;
+  font: 700 18px/28px 'Lexend:Bold', 'Lexend', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.honor-image-upload img { width: 100%; max-height: 360px; object-fit: contain; }
+.honor-image-upload > div > img.honor-upload-icon {
+  width: 32px;
+  height: 32px;
+}
+.honor-form-tip { margin: -8px 0 16px; color: rgba(196, 201, 172, .6); font-size: 10px; }
+
+.honor-success-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgba(0, 0, 0, .65);
+  backdrop-filter: blur(3px);
+  animation: honor-backdrop-in 280ms ease-out both;
+}
+.honor-success-sheet {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: min(800px, 92dvh);
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 24px 32px;
+  background: #1c1b1b;
+  border-radius: 24px 24px 0 0;
+  animation: honor-sheet-rise 420ms cubic-bezier(.22, 1, .36, 1) both;
+  isolation: isolate;
+}
+.honor-success-sheet > * {
+  position: relative;
+  z-index: 1;
+}
+.honor-sheet-handle { width: 60px; height: 6px; background: rgba(237, 237, 237, .17); border-radius: 3px; }
+.honor-success-copy { text-align: center; }
+.honor-success-copy h2 { margin: 22px 0 8px; font: 900 24px/32px 'Lexend:Black', 'Lexend', sans-serif; letter-spacing: 1px; }
+.honor-success-copy p { margin: 0; color: #c4c9ac; font-size: 18px; line-height: 28px; }
+.honor-celebration { position: relative; display: flex; width: 100%; align-items: center; justify-content: center; }
+.honor-celebration .medal { z-index: 1; width: 192px; height: 192px; object-fit: contain; }
+.honor-medal-3d-scene {
+  width: 192px;
+  height: 192px;
+  perspective: 900px;
+}
+.honor-medal-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: honor-medal-turn 18s cubic-bezier(.45, .05, .55, .95) infinite;
+  will-change: transform;
+}
+.honor-medal-face,
+.honor-medal-depth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+}
+.honor-medal-depth {
+  backface-visibility: visible;
+  background:
+    radial-gradient(circle at 42% 36%, transparent 0 93%, var(--medal-edge-light) 94.5%, var(--medal-edge) 97%, var(--medal-edge-dark) 100%),
+    var(--medal-edge);
+  border: 1px solid var(--medal-edge-dark);
+  box-shadow:
+    inset 0 0 3px var(--medal-edge-dark),
+    inset 1px 0 1px var(--medal-edge-light);
+}
+.honor-medal-face {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1.5px solid var(--medal-edge-light);
+  background: var(--medal-edge-dark);
+  box-shadow:
+    inset 0 0 0 1px var(--medal-edge),
+    0 0 0 1px var(--medal-edge-dark),
+    0 10px 12px rgba(0, 0, 0, .34);
+}
+.honor-medal-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.honor-medal-face.front img {
+  transform: scale(1.05);
+}
+.honor-medal-face.front {
+  transform: translateZ(5.5px);
+}
+.honor-medal-face.back {
+  transform: rotateY(180deg) translateZ(5.5px);
+}
+.honor-achievement-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+.honor-laurel {
+  width: 28px;
+  height: 44px;
+  object-fit: cover;
+}
+.honor-laurel.left { transform: scaleX(-1); }
+.honor-success-result { display: flex; flex-direction: column; align-items: center; }
+.honor-success-result b { padding: 0 8px; color: #cf0; border: 1px solid #cf0; border-radius: 20px; font: italic 700 12px/16px 'Inter:Bold Italic', 'Inter', sans-serif; }
+.honor-success-result strong { color: #cf0; font: italic 800 36px/40px 'Inter:Extra Bold Italic', 'Inter', sans-serif; letter-spacing: .7px; }
+.honor-success-result em { color: #c4c9ac; font: italic 400 16px/24px 'Inter:Italic', 'Inter', sans-serif; letter-spacing: 1px; text-transform: capitalize; }
+.honor-success-sheet .honor-gradient-button { width: 100%; margin-top: auto; }
+.honor-view-wall { color: #c4c9ac; background: none; border: 0; font: 12px/16px 'Lexend:Regular', 'Lexend', sans-serif; letter-spacing: 1px; }
+
+@keyframes honor-sheet-rise {
+  from { translate: 0 100%; }
+  to { translate: 0 0; }
+}
+
+@keyframes honor-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes honor-medal-turn {
+  0%, 22% { transform: rotateX(-2deg) rotateY(0deg); }
+  46%, 60% { transform: rotateX(2deg) rotateY(180deg); }
+  84%, 100% { transform: rotateX(-2deg) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honor-success-sheet,
+  .honor-success-backdrop,
+  .honor-medal-3d {
+    animation: none;
+  }
+}
+
+.honor-detail { align-items: stretch; }
+.honor-detail-medal { width: 192px; height: 192px; align-self: center; object-fit: contain; }
+.honor-detail-medal.is-square-fill { object-fit: fill; transform: rotate(-6.04deg); }
+.honor-detail-result { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 12px; }
+.honor-detail-result b { padding: 0 7px; color: #cf0; border: 1px solid #cf0; border-radius: 20px; font: italic 700 12px/16px 'Inter:Bold Italic', sans-serif; }
+.honor-detail-result strong { color: #cf0; font: italic 800 36px/40px 'Inter:Extra Bold Italic', sans-serif; }
+.honor-detail-result em { color: #c4c9ac; font: italic 400 16px/24px 'Inter:Italic', sans-serif; text-transform: capitalize; }
+.honor-detail-result small { margin-top: 12px; color: rgba(196, 201, 172, .6); font-size: 10px; letter-spacing: 1px; }
+.honor-document { width: 100%; height: auto; object-fit: contain; }
+.honor-document.bib { aspect-ratio: 355/228; object-fit: cover; }
+.honor-splits { display: flex; flex-direction: column; gap: 0; font-size: 11px; text-transform: uppercase; }
+.honor-splits > div { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px; }
+.honor-splits > div:nth-child(odd) { background: rgba(68, 73, 51, .15); }
+.honor-splits b, .honor-splits span { padding: 10px 2px; color: #c4c9ac; font-weight: 400; text-align: center; }
+
+@media (min-width: 700px) {
+  .honor-wall, .honor-form, .honor-detail, .honor-sides, .honor-camera-screen {
+    padding-inline: max(24px, calc((100vw - 900px) / 2));
+  }
+  .honor-success-sheet { right: 50%; left: auto; width: min(540px, 100%); transform: translateX(50%); }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -1110,6 +2495,79 @@ html, body, #root {
   background: none;
   border: 0;
   place-items: center;
+}
+
+.shoe-identify-confirm {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+.shoe-identify-confirm > p {
+  margin: 0;
+  color: rgba(196, 201, 172, .72);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.shoe-identify-crop {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  border: 1px solid rgba(237, 237, 237, .17);
+  border-radius: 4px;
+  background: #0d0d0d;
+  place-items: center;
+}
+
+.shoe-identify-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shoe-identify-confirm label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #c4c9ac;
+  font-size: 12px;
+  letter-spacing: .7px;
+}
+
+.shoe-identify-confirm input {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid rgba(237, 237, 237, .17);
+  border-radius: 4px;
+  outline: 0;
+  background: rgba(68, 73, 51, .15);
+  color: #fff;
+  font: 14px/20px 'Lexend:Regular', 'Lexend', sans-serif;
+}
+
+.shoe-identify-confirm input:focus {
+  border-color: #cf0;
+}
+
+.shoe-identify-confirm > button {
+  min-height: 52px;
+  border: 0;
+  border-radius: 2px;
+  background: #cf0;
+  color: #161e00;
+  font-family: 'Lexend:Bold', 'Lexend', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.shoe-identify-confirm > button:disabled {
+  opacity: .38;
 }
 
 .shoe-detail-header {

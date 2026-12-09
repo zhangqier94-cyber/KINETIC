@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import TimePicker from "./components/TimePicker"
 import PacePlanning from "./pages/PacePlanning"
 import RunningShoes from "./pages/RunningShoes"
+import WallOfHonor from "./pages/WallOfHonor"
 import { ShareCardModal, type ShareData } from "./components/ShareCard"
 
 const assetPathPrefix = "/assets"
@@ -63,9 +64,10 @@ function formatMS(totalSecs: number) {
 type PickerField = "time" | "pace"
 
 export default function App() {
-  const [page, setPage] = useState<"home" | "pace-planning" | "running-shoes">(
-    "home",
-  )
+  const [page, setPage] =
+    useState<"home" | "pace-planning" | "running-shoes" | "wall-of-honor">(
+      "home",
+    )
 
   if (page === "pace-planning") {
     return <PacePlanning onBack={() => setPage("home")} />
@@ -75,13 +77,19 @@ export default function App() {
     return <RunningShoes onBack={() => setPage("home")} />
   }
 
+  if (page === "wall-of-honor") {
+    return <WallOfHonor onBack={() => setPage("home")} />
+  }
+
   return <Home onNavigate={setPage} />
 }
 
 function Home({
   onNavigate,
 }: {
-  onNavigate: (page: "pace-planning" | "running-shoes") => void
+  onNavigate: (
+    page: "pace-planning" | "running-shoes" | "wall-of-honor",
+  ) => void
 }) {
   const currentTime = useTime()
   const [distanceStr, setDistanceStr] = useState("")
@@ -803,7 +811,7 @@ function Home({
                 icon={imgMedal}
                 title="Wall of Honor"
                 desc="Visit your running honors"
-                onClick={() => showToast("Coming soon")}
+                onClick={() => onNavigate("wall-of-honor")}
               />
             </div>
           </div>

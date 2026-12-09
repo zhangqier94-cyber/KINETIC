@@ -1,4 +1,4 @@
-import { useState, useRef } from "react"
+import { useEffect, useState, useRef } from "react"
 import { toPng } from "html-to-image"
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -16,6 +16,22 @@ export interface ShareData {
   totalSeconds?: number
   paceSeconds?: number
   segments?: ShareSegment[]
+}
+
+export type AssetShareData = {
+  kind: "shoe"
+  name: string
+  image: string
+  distanceKm: number
+  times: number
+} | {
+  kind: "medal"
+  name: string
+  image: string
+  time: string
+  city: string
+  pb: boolean
+  imageFit?: "contain" | "cover" | "fill"
 }
 
 // ── Background presets ──────────────────────────────────────────────────────
@@ -832,6 +848,175 @@ export function ShareCardModal({ data, onClose }: ShareCardModalProps) {
         >
           Card saved.
         </span>
+      </div>
+    </div>
+  )
+}
+
+function AssetCard({ data, bgIdx }: { data: AssetShareData bgIdx: number }) {
+  const background = BG_PRESETS[bgIdx]
+
+  return (
+    <div
+      className={`asset-share-card is-${data.kind}`}
+      style={{ background: background.bg }}
+    >
+      <div className="asset-share-accent" />
+      <header className="asset-share-brand">
+        <strong>KINETIC</strong>
+        <span>{data.kind === "shoe" ? "Running Shoe" : "Medal"}</span>
+      </header>
+
+      <div className="asset-share-visual">
+        <img
+          className={data.kind === "medal" ? "asset-share-medal" : ""}
+          src={data.image}
+          alt={data.name}
+          style={
+            data.kind === "medal"
+              ? { objectFit: data.imageFit ?? "contain" }
+              : undefined
+          }
+        />
+      </div>
+
+      {data.kind === "shoe" ? (
+        <div className="asset-share-shoe-result">
+          <h2>{data.name}</h2>
+          <div>
+            <strong>{data.distanceKm.toFixed(2)}</strong>
+            <span>KM</span>
+            <b>{data.times}</b>
+            <span>Times</span>
+          </div>
+        </div>
+      ) : (
+        <div className="asset-share-medal-result">
+          <img className="left" src="/assets/47d8f.png" alt="" />
+          <div>
+            {data.pb && <b>PB</b>}
+            <strong>{data.time}</strong>
+            <span>{data.city}, China</span>
+          </div>
+          <img src="/assets/47d8f.png" alt="" />
+        </div>
+      )}
+
+      <footer className="asset-share-footer">
+        <div>
+          <span>Scan to download</span>
+          <strong>KINETIC</strong>
+          <small>RUNNING CALCULATOR</small>
+        </div>
+        <span className="asset-share-qr">
+          <QRPlaceholder size={66} />
+        </span>
+      </footer>
+    </div>
+  )
+}
+
+export function AssetShareModal({
+  data,
+  onClose,
+}: {
+  data: AssetShareData
+  onClose: () => void
+}) {
+  const [bgIdx, setBgIdx] = useState(0)
+  const [saving, setSaving] = useState(false)
+  const [toast, setToast] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previousOverflow
+      if (toastTimer.current) clearTimeout(toastTimer.current)
+    }
+  }, [])
+
+  const showToast = () => {
+    setToast(true)
+    if (toastTimer.current) clearTimeout(toastTimer.current)
+    toastTimer.current = setTimeout(() => setToast(false), 2500)
+  }
+
+  const handleSave = async () => {
+    if (!cardRef.current || saving) return
+    setSaving(true)
+    try {
+      const dataUrl = await toPng(cardRef.current, {
+        pixelRatio: 3,
+        cacheBust: true,
+      })
+      const response = await fetch(dataUrl)
+      const blob = await response.blob()
+      const file = new File([blob], `kinetic-${data.kind}-${Date.now()}.png`, {
+        type: "image/png",
+      })
+
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: data.name })
+      } else {
+        const anchor = document.createElement("a")
+        anchor.href = dataUrl
+        anchor.download = file.name
+        anchor.click()
+      }
+      showToast()
+    } catch {
+      // Cancelling the native share sheet needs no additional UI.
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="asset-share-modal" role="dialog" aria-modal="true">
+      <button
+        className="asset-share-backdrop"
+        onClick={onClose}
+        aria-label="Close share dialog"
+      />
+      <section className="asset-share-sheet">
+        <header className="asset-share-sheet-header">
+          <button onClick={onClose}>CLOSE</button>
+          <h1>{data.kind === "shoe" ? "Share Shoe" : "Share Medal"}</h1>
+          <button className="save" onClick={handleSave} disabled={saving}>
+            {saving ? "SAVING…" : "SAVE"}
+          </button>
+        </header>
+
+        <div className="asset-share-content no-scrollbar">
+          <div ref={cardRef}>
+            <AssetCard data={data} bgIdx={bgIdx} />
+          </div>
+
+          <div className="asset-share-backgrounds">
+            <span>BACKGROUND</span>
+            <div className="no-scrollbar">
+              {BG_PRESETS.map((preset, index) => (
+                <button
+                  key={preset.id}
+                  className={index === bgIdx ? "selected" : ""}
+                  style={{ background: preset.bg }}
+                  onClick={() => setBgIdx(index)}
+                  aria-label={`Use ${preset.id} background`}
+                  aria-pressed={index === bgIdx}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <div
+        className={`asset-share-toast${toast ? " visible" : ""}`}
+        role="status"
+      >
+        Image saved.
       </div>
     </div>
   )
